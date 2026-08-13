@@ -1,0 +1,584 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Task 12 — KhwabAura Experience Gap Analysis</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #1f2328;
+    background: #ffffff;
+    padding: 32px 16px 64px;
+  }
+  .container { max-width: 760px; margin: 0 auto; }
+
+  h1 { font-size: 20px; font-weight: 700; color: #1f2328; margin-bottom: 4px; }
+  .subtitle { font-size: 12px; color: #57606a; margin-bottom: 32px; }
+
+  h2 {
+    font-size: 14px; font-weight: 700; color: #3b82d4;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 4px; margin: 28px 0 12px;
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  h3 { font-size: 13px; font-weight: 700; color: #1f2328; margin: 14px 0 6px; }
+
+  p { margin-bottom: 8px; color: #1f2328; }
+
+  .section { background: #f7f8fa; border: 1px solid #e5e7eb; border-radius: 6px; padding: 16px; margin-bottom: 16px; }
+  .section-title { font-size: 13px; font-weight: 700; color: #1f2328; margin-bottom: 10px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
+  th { background: #f7f8fa; text-align: left; padding: 6px 10px; font-weight: 600; border: 1px solid #e5e7eb; color: #57606a; font-size: 11px; text-transform: uppercase; }
+  td { padding: 6px 10px; border: 1px solid #e5e7eb; vertical-align: top; }
+  tr:nth-child(even) td { background: #f7f8fa; }
+
+  .badge {
+    display: inline-block; font-size: 10px; font-weight: 700;
+    padding: 2px 7px; border-radius: 10px; white-space: nowrap;
+  }
+  .badge-green  { background: #d1fae5; color: #065f46; }
+  .badge-yellow { background: #fef3c7; color: #92400e; }
+  .badge-red    { background: #fee2e2; color: #991b1b; }
+  .badge-blue   { background: #dbeafe; color: #1e40af; }
+  .badge-grey   { background: #f3f4f6; color: #57606a; }
+  .badge-purple { background: #ede9fe; color: #5b21b6; }
+
+  .p1 { color: #991b1b; font-weight: 700; }
+  .p2 { color: #92400e; font-weight: 700; }
+  .p3 { color: #1e40af; font-weight: 600; }
+  .p4 { color: #57606a; font-weight: 600; }
+
+  .callout {
+    border-left: 3px solid #3b82d4; padding: 10px 14px;
+    background: #eff6ff; margin: 12px 0; border-radius: 0 4px 4px 0;
+    font-size: 13px;
+  }
+  .callout.warn { border-left-color: #f59e0b; background: #fffbeb; }
+  .callout.success { border-left-color: #10b981; background: #ecfdf5; }
+  .callout.danger { border-left-color: #ef4444; background: #fef2f2; }
+
+  ul { padding-left: 20px; margin: 8px 0; }
+  li { margin-bottom: 4px; font-size: 13px; }
+
+  .task-card {
+    border: 1px solid #e5e7eb; border-radius: 6px;
+    padding: 14px; margin-bottom: 12px;
+  }
+  .task-card-header {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 8px;
+  }
+  .task-number {
+    background: #1f2328; color: #fff;
+    font-size: 11px; font-weight: 700;
+    padding: 2px 8px; border-radius: 4px;
+    white-space: nowrap;
+  }
+  .task-title { font-size: 14px; font-weight: 700; }
+
+  code {
+    background: #f3f4f6; border: 1px solid #e5e7eb;
+    padding: 1px 5px; border-radius: 3px;
+    font-family: "Consolas", "Monaco", monospace;
+    font-size: 12px;
+  }
+
+  .footer {
+    margin-top: 48px; padding-top: 16px;
+    border-top: 1px solid #e5e7eb;
+    text-align: center; font-size: 11px; color: #57606a;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>TASK 12 — KhwabAura Experience Gap Analysis</h1>
+<p class="subtitle">Complete inspection of project state after Tasks 1–11 · Unity 6000.5.7f1 · URP 17.5.0 · No implementation changes made</p>
+
+
+<h2>A. Current Project State</h2>
+<div class="section">
+  <p>The project is a <strong>Unity 6 URP ambient environment simulation</strong>. It lives primarily in two scenes (<code>SampleScene.unity</code> / <code>KhwabAura_Main.unity</code>). All implemented content is in <code>Assets/Scripts/Environment/</code>. There are no gameplay scripts, no UI scripts, no audio scripts, and no camera scripts outside the environment folder. The <code>Assets/InputSystem_Actions.inputactions</code> file is the URP-blank template default — it is not wired to any MonoBehaviour in the project.</p>
+  <p>The project contains <strong>one scene that matters</strong> (<code>KhwabAura_Main</code>, which is referenced as the live environment scene), plus the original <code>SampleScene</code> from the URP template. The hierarchy of the active scene has 9 root GameObjects, all of which are environment systems.</p>
+  <p>The application bundle ID is still <code>com.UnityTechnologies.com.unity.template.urpblank</code> — i.e., the URP blank template value, never changed for production.</p>
+</div>
+
+
+<h2>B. What KhwabAura Currently Is</h2>
+<div class="callout">
+  <strong>Classification: A — Environment Simulation (approaching Screensaver/Ambient Experience)</strong><br />
+  KhwabAura is currently an astronomically-driven, weather-aware, real-time sky/atmosphere simulation. It runs without any user interaction and produces a beautiful, physically-plausible day-night cycle with weather. A user who launched the build today would see a sky that changes over time — and nothing else.
+</div>
+<p>There is <strong>no player, no avatar, no camera control, no audio, no UI, no terrain content, no vegetation, no wildlife visuals</strong>, and no experience framing of any kind. It is a technically excellent simulation engine that currently has no experience wrapper around it.</p>
+
+
+<h2>C. What Is Already Complete</h2>
+<table>
+  <tr><th>System</th><th>Status</th><th>Notes</th></tr>
+  <tr><td>EnvironmentClock</td><td><span class="badge badge-green">Complete</span></td><td>Sole astronomical authority, singleton, push-based</td></tr>
+  <tr><td>EnvironmentState</td><td><span class="badge badge-green">Complete</span></td><td>Immutable struct, all solar/lunar geometry computed here</td></tr>
+  <tr><td>AtmosphericPhase</td><td><span class="badge badge-green">Complete</span></td><td>10-phase day arc (Night → Astronomical → Nautical → CivilTwilight → Sunrise → MorningSky → Day → AfternoonSky → Sunset → BlueHour)</td></tr>
+  <tr><td>SkyboxDriver</td><td><span class="badge badge-green">Complete</span></td><td>Drives URP procedural skybox from EnvironmentState</td></tr>
+  <tr><td>LightingDriver</td><td><span class="badge badge-green">Complete</span></td><td>Sun direction, intensity, ambient, shadows from EnvironmentState</td></tr>
+  <tr><td>CelestialSystem</td><td><span class="badge badge-green">Complete</span></td><td>Sun disc, moon disc, star field — custom shaders, phase-aware</td></tr>
+  <tr><td>CloudSystem + CloudLayerRenderer</td><td><span class="badge badge-green">Complete</span></td><td>3 independent cloud layers (Low/Mid/High), mobile-capped</td></tr>
+  <tr><td>AtmosphericSystem</td><td><span class="badge badge-green">Complete</span></td><td>Fog, haze, ambient particles, all driven from state</td></tr>
+  <tr><td>WeatherSystem + WeatherState</td><td><span class="badge badge-green">Complete</span></td><td>8 weather types, transition engine, wind direction/strength</td></tr>
+  <tr><td>PrecipitationSystem</td><td><span class="badge badge-green">Complete</span></td><td>Rain (particle) + Snow (particle) + lightning flash, mobile-capped</td></tr>
+  <tr><td>WeatherCloudBridge</td><td><span class="badge badge-green">Complete</span></td><td>Weather → Cloud coverage bridge</td></tr>
+  <tr><td>WeatherAtmosBridge</td><td><span class="badge badge-green">Complete</span></td><td>Weather → Atmosphere (fog/haze) bridge</td></tr>
+  <tr><td>EnvironmentalMotionSystem</td><td><span class="badge badge-green">Complete</span></td><td>Global wind/motion shader signals, mobile-aware</td></tr>
+  <tr><td>GroundSurfaceSystem</td><td><span class="badge badge-green">Complete</span></td><td>Dynamic ground plane: wet/dry/snow, horizon fade, camera-following</td></tr>
+  <tr><td>WildlifeSystem (logic)</td><td><span class="badge badge-yellow">Partial</span></td><td>Script complete, particle-based birds/butterflies — requires ParticleSystem GameObjects to be assigned</td></tr>
+  <tr><td>AuraCore</td><td><span class="badge badge-green">Complete</span></td><td>Central coordinator + public API (SetTimeOfDay, SetWeather, etc.)</td></tr>
+  <tr><td>Quality tiers (Mobile / PC)</td><td><span class="badge badge-green">Complete</span></td><td>Two QualitySettings tiers, correct per-platform defaults</td></tr>
+  <tr><td>Mobile rendering pipeline</td><td><span class="badge badge-green">Complete</span></td><td>Mobile_RPAsset + Mobile_Renderer URP assets</td></tr>
+  <tr><td>Post-processing (scene volume)</td><td><span class="badge badge-yellow">Partial</span></td><td>Bloom + Vignette + Tonemapping active. Motion blur present but disabled. No color grading curves. No depth of field active.</td></tr>
+  <tr><td>MockGeoProvider</td><td><span class="badge badge-green">Complete</span></td><td>Test latitude/location stub</td></tr>
+  <tr><td>EnvironmentDebugOverlay</td><td><span class="badge badge-green">Complete</span></td><td>Editor/Dev-build only IMGUI overlay — not a runtime UI</td></tr>
+  <tr><td>EnvironmentTestMode</td><td><span class="badge badge-green">Complete</span></td><td>QA test utility — not user-facing</td></tr>
+</table>
+
+
+<h2>D. Camera / Viewing Analysis</h2>
+<div class="section">
+  <p>The scene contains a single <strong>Main Camera</strong> with no additional components beyond the default URP <code>UniversalAdditionalCameraData</code> and an <code>AudioListener</code>. The camera is at its default transform position (0,1,−10 or wherever the URP template placed it).</p>
+  <ul>
+    <li><span class="badge badge-red">Missing</span> First-person or immersive view setup</li>
+    <li><span class="badge badge-red">Missing</span> Any camera controller (touch, mouse, gyroscope)</li>
+    <li><span class="badge badge-red">Missing</span> Camera sway or breathing motion</li>
+    <li><span class="badge badge-red">Missing</span> Cinematic camera paths or dolly</li>
+    <li><span class="badge badge-red">Missing</span> Touch drag-to-look</li>
+    <li><span class="badge badge-red">Missing</span> Gyroscope/accelerometer look support</li>
+    <li><span class="badge badge-red">Missing</span> Camera field-of-view, near/far clip set for sky experience</li>
+    <li><span class="badge badge-red">Missing</span> Look-up comfort constraints for mobile</li>
+  </ul>
+  <p><strong>Impact:</strong> A user launching the build sees whatever the default camera sees. There is no way to look around the sky. This is the most fundamental missing piece for making the environment feel like an <em>experience</em> rather than an automated render.</p>
+</div>
+
+
+<h2>E. Audio Analysis</h2>
+<div class="section">
+  <p>The <code>AudioManager.asset</code> is entirely default. Audio is enabled (not disabled). There are no AudioClips, no AudioSources, no AudioMixer, and no audio scripts anywhere in the project.</p>
+  <ul>
+    <li><span class="badge badge-red">Missing</span> Ambient wind sound</li>
+    <li><span class="badge badge-red">Missing</span> Rain sound (light / heavy)</li>
+    <li><span class="badge badge-red">Missing</span> Thunder / storm sound</li>
+    <li><span class="badge badge-red">Missing</span> Night ambience (insects, quiet)</li>
+    <li><span class="badge badge-red">Missing</span> Dawn ambience (birds awakening)</li>
+    <li><span class="badge badge-red">Missing</span> Day ambience (distant birds)</li>
+    <li><span class="badge badge-red">Missing</span> Snow ambience (silence, muffled)</li>
+    <li><span class="badge badge-red">Missing</span> Dynamic audio transitions between phases</li>
+    <li><span class="badge badge-red">Missing</span> Dream music / score</li>
+    <li><span class="badge badge-red">Missing</span> AudioMixer with mobile-appropriate bus structure</li>
+    <li><span class="badge badge-red">Missing</span> Volume fade on app pause/resume</li>
+  </ul>
+  <p><strong>Impact:</strong> Sound is half the experience for any ambient/dream environment. Currently the application is completely silent. The <code>WildlifeSystem</code> drives bird particle emission but there is no bird audio to accompany it.</p>
+</div>
+
+
+<h2>F. World Content Analysis</h2>
+<div class="section">
+  <table>
+    <tr><th>Content</th><th>Status</th><th>Notes</th></tr>
+    <tr><td>Terrain / height map</td><td><span class="badge badge-red">Missing</span></td><td>No terrain asset in the project</td></tr>
+    <tr><td>Ground plane (procedural)</td><td><span class="badge badge-green">Present</span></td><td>GroundSurfaceSystem generates a flat grid at runtime; wet/snow transitions working</td></tr>
+    <tr><td>Vegetation / trees</td><td><span class="badge badge-red">Missing</span></td><td>No meshes, no prefabs, no foliage</td></tr>
+    <tr><td>Grass</td><td><span class="badge badge-red">Missing</span></td><td>No terrain detail or grass system</td></tr>
+    <tr><td>Rocks / boulders</td><td><span class="badge badge-red">Missing</span></td><td>None</td></tr>
+    <tr><td>Water</td><td><span class="badge badge-red">Missing</span></td><td>No water plane, no reflection, no river</td></tr>
+    <tr><td>Mountains / horizon silhouette</td><td><span class="badge badge-red">Missing</span></td><td>Horizon is flat — sky meets flat ground with horizon fade only</td></tr>
+    <tr><td>Distant scenery / skybox decals</td><td><span class="badge badge-red">Missing</span></td><td>None</td></tr>
+    <tr><td>Dream objects</td><td><span class="badge badge-red">Missing</span></td><td>No unique dream-world objects</td></tr>
+    <tr><td>Wildlife visuals (birds/butterflies)</td><td><span class="badge badge-yellow">Partial</span></td><td>WildlifeSystem script exists and is fully authored. Requires: ParticleSystem prefabs assigned to <code>_birdsSystem</code> and <code>_butterfliesSystem</code> inspector slots. Visual particles not yet placed.</td></tr>
+    <tr><td>Ambient particles (atmosphere)</td><td><span class="badge badge-green">Present</span></td><td>AtmosphericSystem drives floating dust/mist particles</td></tr>
+    <tr><td>Precipitation particles</td><td><span class="badge badge-green">Present</span></td><td>Rain and snow particle systems, lightning flash</td></tr>
+  </table>
+  <p><strong>The world is currently a beautiful sky above a flat plane.</strong> It is atmospherically convincing at a distance but has no mid-ground or foreground content. Walking up to the horizon would reveal an empty void. For a dream <em>environment</em> this is the most visually hollow gap.</p>
+</div>
+
+
+<h2>G. Wildlife Analysis</h2>
+<div class="section">
+  <p><code>WildlifeSystem.cs</code> is a complete, well-authored MonoBehaviour. It:</p>
+  <ul>
+    <li>Implements both <code>IEnvironmentConsumer</code> and <code>IWeatherConsumer</code></li>
+    <li>Responds to time-of-day: birds active during day, butterflies only in warm sun above 15° elevation</li>
+    <li>Responds to weather: multiplier drops to 0 during storm/heavy rain</li>
+    <li>Uses mobile emission caps (3 birds / 4 butterflies) vs PC (6 / 8)</li>
+    <li>SmoothDamp transitions on emission rate</li>
+  </ul>
+  <p><strong>However</strong>, it currently produces <strong>no visible wildlife</strong>. The <code>_birdsSystem</code> and <code>_butterfliesSystem</code> SerializedField references are unassigned. There is no Wildlife root GameObject in the scene with actual ParticleSystem children configured for bird/butterfly visual behaviour. The architecture is there; the scene wiring is not.</p>
+  <p><span class="badge badge-yellow">Partial</span> — System logic: complete. Scene instantiation: not yet done.</p>
+</div>
+
+
+<h2>H. Interaction Analysis</h2>
+<div class="section">
+  <p><code>Assets/InputSystem_Actions.inputactions</code> exists and contains two action maps: <strong>Player</strong> (Move, Look, Attack, Interact, Crouch, Jump, Previous, Next, Sprint) and <strong>UI</strong> (Navigate, Submit, Cancel, Click, etc.).</p>
+  <p><strong>This is the URP blank template's default input asset.</strong> It is not referenced by any MonoBehaviour in the project. No script reads from it. <code>activeInputHandler</code> in ProjectSettings is set to 1 (New Input System) but nothing connects it to any behaviour.</p>
+  <table>
+    <tr><th>Interaction</th><th>Status</th></tr>
+    <tr><td>Touch drag to look</td><td><span class="badge badge-red">Missing</span></td></tr>
+    <tr><td>Mouse drag to look</td><td><span class="badge badge-red">Missing</span></td></tr>
+    <tr><td>Pinch to zoom / FOV</td><td><span class="badge badge-red">Missing</span></td></tr>
+    <tr><td>Tap to toggle time/weather (QA)</td><td><span class="badge badge-red">Missing</span></td></tr>
+    <tr><td>Long-press gesture</td><td><span class="badge badge-red">Missing</span></td></tr>
+    <tr><td>Environmental interaction</td><td><span class="badge badge-red">Missing</span></td></tr>
+    <tr><td>Weather control (UI)</td><td><span class="badge badge-red">Missing</span></td></tr>
+    <tr><td>Time control (UI)</td><td><span class="badge badge-red">Missing</span></td></tr>
+  </table>
+  <p>The New Input System package (1.20.0) is installed. The infrastructure is present; nothing is wired.</p>
+</div>
+
+
+<h2>I. UI / UX Analysis</h2>
+<div class="section">
+  <p>There is <strong>zero user-facing UI</strong> in the project. No Canvas, no UGUI elements, no UI Toolkit documents, no menus, no HUD, no loading screen, no splash beyond Unity's default. The only "UI" is the <code>EnvironmentDebugOverlay</code> which is editor/dev-build IMGUI only and shows raw system state for developers.</p>
+  <table>
+    <tr><th>UI Element</th><th>Status</th></tr>
+    <tr><td>Main menu / title screen</td><td><span class="badge badge-red">Missing</span></td></tr>
+    <tr><td>"Enter Dream" start experience</td><td><span class="badge badge-red">Missing</span></td></tr>
+    <tr><td>Pause / resume</td><td><span class="badge badge-red">Missing</span></td></tr>
+    <tr><td>Settings panel (quality, audio, etc.)</td><td><span class="badge badge-red">Missing</span></td></tr>
+    <tr><td>Weather selector</td><td><span class="badge badge-red">Missing</span></td></tr>
+    <tr><td>Time-of-day control</td><td><span class="badge badge-red">Missing</span></td></tr>
+    <tr><td>Audio volume control</td><td><span class="badge badge-red">Missing</span></td></tr>
+    <tr><td>Loading screen</td><td><span class="badge badge-red">Missing</span></td></tr>
+    <tr><td>Minimal HUD (current time/phase)</td><td><span class="badge badge-red">Missing</span></td></tr>
+    <tr><td>Exit button (Android back)</td><td><span class="badge badge-red">Missing</span></td></tr>
+  </table>
+  <p><strong>UGUI 2.5.0</strong> is installed. The infrastructure is present; no UI has been built.</p>
+</div>
+
+
+<h2>J. Visual Post-Processing Analysis</h2>
+<div class="section">
+  <p>Two Volume Profiles are present:</p>
+  <h3>SampleSceneProfile (scene-level)</h3>
+  <table>
+    <tr><th>Effect</th><th>Active?</th><th>Values</th><th>Assessment</th></tr>
+    <tr><td>Tonemapping</td><td><span class="badge badge-green">Active</span></td><td>Mode=2 (ACES), PaperWhite=234, MaxNits=647</td><td>Good for daytime. ACES may crush blacks at night — worth reviewing.</td></tr>
+    <tr><td>Bloom</td><td><span class="badge badge-green">Active</span></td><td>Threshold=1.0, Intensity=0.25, HQ Filtering=on</td><td>Subtle and correct. HQ filtering may be heavy on mobile — consider halving on mobile tier.</td></tr>
+    <tr><td>Vignette</td><td><span class="badge badge-green">Active</span></td><td>Intensity=0.2</td><td>Light, appropriate, dreamlike framing. Good.</td></tr>
+    <tr><td>Motion Blur</td><td><span class="badge badge-red">Inactive</span></td><td>active=0 (disabled)</td><td>Correctly disabled — harmful on mobile, not needed for a still sky experience.</td></tr>
+  </table>
+  <h3>DefaultVolumeProfile (global fallback)</h3>
+  <p>Contains many effects at their zero/neutral defaults (ColorAdjustments, WhiteBalance, LiftGammaGain, SplitToning, DepthOfField, ChromaticAberration, FilmGrain, LensDistortion, ColorCurves, ChannelMixer, MotionBlur=intensity 0, PaniniProjection=distance 0, ScreenSpaceLensFlare=intensity 0). All effectively pass-through. No colour grading is applied.</p>
+  <p><strong>Gap:</strong> No dynamic post-processing that changes with time of day or weather. For instance: a warm LUT at golden hour, a cool/desaturated look during storm, a slight dream-blue tint at night. The Volume system supports this via <code>Volume.weight</code> blending but no system currently drives it.</p>
+  <p><strong>Mobile concern:</strong> High-quality Bloom filtering is on. On mobile, this should be switched off. This is currently not tied to the quality tier switching. It is a static profile value.</p>
+</div>
+
+
+<h2>K. Mobile Experience Analysis</h2>
+<div class="section">
+  <table>
+    <tr><th>Setting</th><th>Current Value</th><th>Assessment</th></tr>
+    <tr><td>Scripting Backend (Android)</td><td>IL2CPP (1)</td><td><span class="badge badge-green">Correct</span></td></tr>
+    <tr><td>Target Architecture</td><td>ARM64 only (2)</td><td><span class="badge badge-green">Correct</span> — 64-bit requirement since Android 9</td></tr>
+    <tr><td>Min SDK</td><td>26 (Android 8.0)</td><td><span class="badge badge-green">Acceptable</span></td></tr>
+    <tr><td>Target SDK</td><td>0 (auto/latest)</td><td><span class="badge badge-yellow">Needs explicit value</span> for Play Store</td></tr>
+    <tr><td>Android quality tier</td><td>0 = Mobile</td><td><span class="badge badge-green">Correct</span></td></tr>
+    <tr><td>Graphics APIs (Android)</td><td>Vulkan + OpenGLES3</td><td><span class="badge badge-green">Correct</span> — Vulkan first, ES3 fallback</td></tr>
+    <tr><td>Screen orientation</td><td>defaultScreenOrientation=4 (AutoRotation), all four allowed</td><td><span class="badge badge-yellow">Gap</span> — A dream/ambient experience should be locked to landscape for stable sky view. AutoRotation causes jarring recomposition.</td></tr>
+    <tr><td>Bundle ID</td><td>com.UnityTechnologies.com.unity.template.urpblank</td><td><span class="badge badge-red">Must change</span> — template default, cannot be published</td></tr>
+    <tr><td>runInBackground</td><td>0 (false)</td><td><span class="badge badge-yellow">Needs consideration</span> — App will pause when sent to background. No lifecycle handler exists to save state or fade audio.</td></tr>
+    <tr><td>muteOtherAudioSources</td><td>0 (false)</td><td><span class="badge badge-yellow">Consider</span> — Dream audio should respect user's media session</td></tr>
+    <tr><td>App Icon</td><td>Empty (template)</td><td><span class="badge badge-red">Missing</span> — No app icon defined</td></tr>
+    <tr><td>Android splash screen</td><td>Unity default splash</td><td><span class="badge badge-yellow">Should be branded</span></td></tr>
+    <tr><td>Back button / exit</td><td>No handler</td><td><span class="badge badge-red">Missing</span> — Pressing back on Android crashes/force-quits without any dialog</td></tr>
+    <tr><td>Application.OnPause / OnResume</td><td>No handler</td><td><span class="badge badge-red">Missing</span> — No lifecycle management</td></tr>
+    <tr><td>Frame rate cap</td><td>vSyncCount=0 on both tiers</td><td><span class="badge badge-yellow">No cap</span> — Should target 30fps on mobile to prevent thermal throttling</td></tr>
+    <tr><td>Resolution scaling</td><td>resolutionScalingFixedDPIFactor=1 (off)</td><td><span class="badge badge-yellow">No dynamic scaling</span> — High-DPI Android will render full native resolution</td></tr>
+  </table>
+</div>
+
+
+<h2>L. Performance / Memory Analysis</h2>
+<div class="section">
+  <p>Based on the code inspection (no runtime profiler available in analysis mode):</p>
+  <table>
+    <tr><th>Area</th><th>Risk</th><th>Notes</th></tr>
+    <tr><td>EnvironmentClock loop</td><td><span class="badge badge-green">Low</span></td><td>Single Update(), distributes via list iteration. Zero GC.</td></tr>
+    <tr><td>Cloud system meshes</td><td><span class="badge badge-yellow">Medium</span></td><td>3 cloud layers, each with tessellated meshes. Mobile caps subdivisions. Reasonable.</td></tr>
+    <tr><td>Atmospheric particles</td><td><span class="badge badge-green">Low</span></td><td>Emission-rate capped per mobile tier. Good.</td></tr>
+    <tr><td>Wildlife particles</td><td><span class="badge badge-green">Low</span></td><td>Max 3–4 birds/butterflies per second on mobile. Fine.</td></tr>
+    <tr><td>Ground mesh</td><td><span class="badge badge-green">Low</span></td><td>1 subdivision on mobile, 4 on PC. Single draw call. Good.</td></tr>
+    <tr><td>Post-processing Bloom HQ</td><td><span class="badge badge-yellow">Medium</span></td><td>HQ Bloom filtering enabled in SampleSceneProfile. Not quality-tier-conditional. Adds ALU cost on mobile. Should be toggled off on Mobile tier.</td></tr>
+    <tr><td>Shader globals (EnvironmentalMotionSystem)</td><td><span class="badge badge-green">Low</span></td><td>3 SetGlobal* per frame. Trivial cost.</td></tr>
+    <tr><td>MaterialPropertyBlock (GroundSurface)</td><td><span class="badge badge-green">Low</span></td><td>Reused MPB. No per-frame alloc. Good.</td></tr>
+    <tr><td>AudioManager</td><td><span class="badge badge-green">Low</span></td><td>Default settings, audio disabled effectively since no AudioSources exist. When audio is added, need to track voice count (currently 32 real voices).</td></tr>
+    <tr><td>Per-frame GC</td><td><span class="badge badge-green">Low</span></td><td>All hot-path systems explicitly avoid GC. Architecture is solid.</td></tr>
+    <tr><td>Texture memory</td><td><span class="badge badge-green">Low</span></td><td>No large textures in the project. All visual effects are procedural or particle-based.</td></tr>
+    <tr><td>Frame rate cap</td><td><span class="badge badge-yellow">Risk</span></td><td>No Application.targetFrameRate set. On mobile, this will run uncapped and drain battery.</td></tr>
+  </table>
+</div>
+
+
+<h2>M. Architectural Gap Analysis</h2>
+<table>
+  <tr><th>Layer</th><th>Status</th><th>Notes</th></tr>
+  <tr><td><strong>Environment Layer</strong></td><td><span class="badge badge-green">Present &amp; Complete</span></td><td>Tasks 1–11. All systems implemented and validated.</td></tr>
+  <tr><td><strong>Camera Layer</strong></td><td><span class="badge badge-red">Missing</span></td><td>No camera controller of any kind. Main Camera is static.</td></tr>
+  <tr><td><strong>Audio Layer</strong></td><td><span class="badge badge-red">Missing</span></td><td>No AudioSources, AudioClips, AudioMixer, or audio scripts exist.</td></tr>
+  <tr><td><strong>Input Layer</strong></td><td><span class="badge badge-yellow">Partial</span></td><td>InputSystem package installed, .inputactions asset present (template defaults). Nothing consumes input at runtime.</td></tr>
+  <tr><td><strong>UI Layer</strong></td><td><span class="badge badge-red">Missing</span></td><td>UGUI installed. Zero UI built. No Canvas in any scene.</td></tr>
+  <tr><td><strong>World Content Layer</strong></td><td><span class="badge badge-red">Missing</span></td><td>No terrain, vegetation, rocks, water, or world objects beyond the procedural ground plane.</td></tr>
+  <tr><td><strong>Wildlife Visual Layer</strong></td><td><span class="badge badge-yellow">Partial</span></td><td>Script authored. ParticleSystem prefabs not created or assigned.</td></tr>
+  <tr><td><strong>Post-Processing (Dynamic)</strong></td><td><span class="badge badge-yellow">Partial</span></td><td>Static volume exists. No dynamic time-of-day or weather-driven Volume blending.</td></tr>
+  <tr><td><strong>Android Lifecycle Layer</strong></td><td><span class="badge badge-red">Missing</span></td><td>No pause/resume handler, no back-button handler, no frame rate cap.</td></tr>
+  <tr><td><strong>Persistence / Settings Layer</strong></td><td><span class="badge badge-red">Missing</span></td><td>No PlayerPrefs, no save/load, no settings persistence.</td></tr>
+  <tr><td><strong>Experience Controller</strong></td><td><span class="badge badge-red">Missing</span></td><td>No application state machine (title → loading → experience → pause). AuraCore provides API hooks but no experience flow.</td></tr>
+  <tr><td><strong>Presentation Layer</strong></td><td><span class="badge badge-red">Missing</span></td><td>No app icon, no branded splash, no loading screen, no transition scene.</td></tr>
+</table>
+
+
+<h2>N. Missing Features (Consolidated)</h2>
+<div class="section">
+  <h3>Critical — Required to make KhwabAura runnable as an experience</h3>
+  <ul>
+    <li>Camera look controller (touch drag, mouse drag) — user must be able to look at the sky</li>
+    <li>Android back-button / exit handler</li>
+    <li>Mobile frame-rate cap (30fps target)</li>
+    <li>Bundle ID change (<code>com.KhwabAura.DreamEnvironment</code> or similar)</li>
+  </ul>
+  <h3>High Priority — Required to feel complete</h3>
+  <ul>
+    <li>Ambient audio system (wind, rain, night ambience, dawn birds) driven by WeatherState/EnvironmentState</li>
+    <li>Wildlife visual ParticleSystems (birds/butterflies wired to WildlifeSystem)</li>
+    <li>Minimal UI panel (weather selector, time control, quality toggle)</li>
+    <li>Android lifecycle handler (pause/resume, audio fade)</li>
+    <li>App icon and branded splash screen</li>
+  </ul>
+  <h3>Polish — Meaningful improvement</h3>
+  <ul>
+    <li>Dynamic post-processing: per-phase/weather Volume blending (golden hour warm grade, stormy desaturation)</li>
+    <li>World content: simple low-poly tree silhouettes or mountain horizon mesh for mid-ground depth</li>
+    <li>Mobile performance: frame rate cap, Bloom HQ off on mobile, DPI scaling</li>
+    <li>Gyroscope / device-tilt look support</li>
+  </ul>
+  <h3>Future / Optional</h3>
+  <ul>
+    <li>Terrain with height variation</li>
+    <li>Water surface plane with reflection</li>
+    <li>Timeline-based cinematic fly-through sequence</li>
+    <li>Save/load user preferences (last weather, last time)</li>
+    <li>Play Store / App Store integration (in-app billing stub is already in <code>BillingMode.json</code>)</li>
+  </ul>
+</div>
+
+
+<h2>O. Priority Classification</h2>
+<table>
+  <tr><th>Feature</th><th>Priority</th><th>Reason</th></tr>
+  <tr><td>Camera look controller (touch/mouse)</td><td><span class="p1">P1 — Required</span></td><td>Without this the experience is a fixed still image</td></tr>
+  <tr><td>Android lifecycle + back button</td><td><span class="p1">P1 — Required</span></td><td>App is unshippable without this; crashes on back press</td></tr>
+  <tr><td>Mobile frame rate cap</td><td><span class="p1">P1 — Required</span></td><td>Thermal throttling will crash/overheat without a cap</td></tr>
+  <tr><td>Bundle ID + app icon</td><td><span class="p1">P1 — Required</span></td><td>Cannot submit to any store with template values</td></tr>
+  <tr><td>Ambient audio system</td><td><span class="p2">P2 — Complete</span></td><td>A silent dream is not a dream; audio is half the emotion</td></tr>
+  <tr><td>Wildlife visual ParticleSystems</td><td><span class="p2">P2 — Complete</span></td><td>Script exists and is waiting; easy win, high visual value</td></tr>
+  <tr><td>Minimal experience UI</td><td><span class="p2">P2 — Complete</span></td><td>Weather/time selection and pause are user expectations</td></tr>
+  <tr><td>Android lifecycle full handler</td><td><span class="p2">P2 — Complete</span></td><td>Audio fade, state save on pause/resume</td></tr>
+  <tr><td>Dynamic post-processing (phase/weather LUT)</td><td><span class="p3">P3 — Polish</span></td><td>Visually impactful but sky is already beautiful without it</td></tr>
+  <tr><td>World horizon content (silhouettes)</td><td><span class="p3">P3 — Polish</span></td><td>Greatly improves immersion for users who look at the horizon</td></tr>
+  <tr><td>Bloom HQ off on mobile / DPI scaling</td><td><span class="p3">P3 — Polish</span></td><td>Performance improvement for mid-range Android devices</td></tr>
+  <tr><td>Gyroscope look support</td><td><span class="p3">P3 — Polish</span></td><td>Premium mobile feel but touch look is sufficient for P1</td></tr>
+  <tr><td>Terrain / height variation</td><td><span class="p4">P4 — Future</span></td><td>Major scope addition; beautiful flat dreamscape is valid</td></tr>
+  <tr><td>Water surface</td><td><span class="p4">P4 — Future</span></td><td>High complexity; not essential for sky experience</td></tr>
+  <tr><td>Timeline / cinematic sequence</td><td><span class="p4">P4 — Future</span></td><td>Timeline package already installed; elegant future addition</td></tr>
+</table>
+
+
+<h2>P. Recommended Development Roadmap</h2>
+
+<div class="task-card">
+  <div class="task-card-header">
+    <span class="task-number">TASK 12</span>
+    <span class="task-title">Camera &amp; Viewing Experience</span>
+    <span class="badge badge-red">P1</span>
+  </div>
+  <p><strong>Purpose:</strong> Give the user a first-person or immersive viewpoint into the dream sky with touch drag, mouse look, and gyroscope look.</p>
+  <p><strong>Why now:</strong> Without this, KhwabAura is unviewable as an experience. Everything else (audio, UI, content) depends on a camera the user can inhabit.</p>
+  <p><strong>Dependencies:</strong> Uses AuraCore.SetTimeOfDay / SetTimePaused (already available). Reads nothing from environment systems. Pure camera layer.</p>
+  <p><strong>Expected deliverable:</strong> A CameraController script on <code>Main Camera</code> — touch-drag look, mouse-drag look, optional gyro support, configurable FOV, pitch/yaw clamps for comfort, subtle camera sway from EnvironmentalMotionSystem globals.</p>
+  <p><strong>Mobile impact:</strong> Minimal GPU cost. Must not use physics or coroutines in the hot path. SmoothDamp-based look acceleration is mobile-safe.</p>
+  <p><strong>Existing systems to NOT modify:</strong> EnvironmentClock, EnvironmentState, all weather/sky/cloud systems.</p>
+  <p><strong>New files likely:</strong> <code>Assets/Scripts/Camera/DreamCameraController.cs</code></p>
+</div>
+
+<div class="task-card">
+  <div class="task-card-header">
+    <span class="task-number">TASK 13</span>
+    <span class="task-title">Android Lifecycle &amp; Mobile Foundations</span>
+    <span class="badge badge-red">P1</span>
+  </div>
+  <p><strong>Purpose:</strong> Make the app shippable. Back-button handling, frame rate cap, bundle ID, application lifecycle (pause/resume), orientation lock, screen sleep prevention.</p>
+  <p><strong>Why now:</strong> These are prerequisite for any real device testing or store submission. The experience can look good but cannot be distributed without them.</p>
+  <p><strong>Dependencies:</strong> Standalone of all other systems; references AuraCore for pause.</p>
+  <p><strong>Expected deliverable:</strong> <code>AppLifecycleManager.cs</code>, updated <code>ProjectSettings.asset</code> (bundle ID, orientation, frame rate), branded splash.</p>
+  <p><strong>Mobile impact:</strong> Frame rate cap removes thermal risk. No rendering changes.</p>
+</div>
+
+<div class="task-card">
+  <div class="task-card-header">
+    <span class="task-number">TASK 14</span>
+    <span class="task-title">Ambient Audio System</span>
+    <span class="badge badge-yellow">P2</span>
+  </div>
+  <p><strong>Purpose:</strong> Bring the dream to life through sound. Wind, rain, thunder, night insects, dawn birds — all driven by EnvironmentState and WeatherState.</p>
+  <p><strong>Why now:</strong> Audio is the second half of the dream experience. After the camera is working, silence is the most jarring gap.</p>
+  <p><strong>Dependencies:</strong> Requires AudioClips (must be sourced). Connects to WeatherSystem and EnvironmentClock via the existing consumer pattern. AuraCore already has a public API for weather/time that audio can consume.</p>
+  <p><strong>Expected deliverable:</strong> <code>AmbientAudioSystem.cs</code> (IEnvironmentConsumer + IWeatherConsumer), <code>AudioMixer</code>, ambient sound clips, smooth crossfade logic.</p>
+  <p><strong>Mobile impact:</strong> Audio voices must be budget-managed (≤4 simultaneous ambient channels on mobile). No GPU cost.</p>
+</div>
+
+<div class="task-card">
+  <div class="task-card-header">
+    <span class="task-number">TASK 15</span>
+    <span class="task-title">Wildlife Visuals &amp; World Depth</span>
+    <span class="badge badge-yellow">P2</span>
+  </div>
+  <p><strong>Purpose:</strong> Wire the existing WildlifeSystem to actual ParticleSystem GameObjects. Add simple low-poly or billboard horizon silhouettes (distant trees/mountains) to give depth to the world.</p>
+  <p><strong>Why now:</strong> WildlifeSystem is a complete, validated script waiting for a scene. Horizon silhouettes transform a flat void into a recognisable landscape. Together they are the fastest high-impact visual improvement available.</p>
+  <p><strong>Dependencies:</strong> WildlifeSystem already consumes EnvironmentClock and WeatherSystem. Only scene setup required.</p>
+  <p><strong>Expected deliverable:</strong> Bird + butterfly ParticleSystem prefabs configured and assigned. Horizon silhouette mesh(es) or billboard sprites placed in scene. Wildlife_Root GameObject under [ENVIRONMENT].</p>
+  <p><strong>Mobile impact:</strong> Particle caps already set for mobile. Horizon silhouettes are static meshes (1–2 draw calls).</p>
+</div>
+
+<div class="task-card">
+  <div class="task-card-header">
+    <span class="task-number">TASK 16</span>
+    <span class="task-title">Experience UI</span>
+    <span class="badge badge-yellow">P2</span>
+  </div>
+  <p><strong>Purpose:</strong> Give the user a minimal, unobtrusive HUD: current time of day / phase name, weather selector (icons), pause button, settings (audio volume, quality tier). Must be designed for touch/mobile first.</p>
+  <p><strong>Why now:</strong> After camera and audio exist, users will want to explore: "what does it look like at midnight in a storm?" The UI connects them to AuraCore's existing SetWeather / SetTimeOfDay API.</p>
+  <p><strong>Dependencies:</strong> AuraCore public API (already complete). UGUI 2.5.0 already installed. Requires font assets and UI icons (must be sourced or generated).</p>
+  <p><strong>Expected deliverable:</strong> Canvas with HUD, weather picker overlay, minimal settings panel, and a clean "dream UI" aesthetic (fade in/out, minimal colour, dreamlike font).</p>
+  <p><strong>Mobile impact:</strong> Screen-space overlay Canvas. Minimal cost. Must handle safe areas (notch, rounded corners) on Android.</p>
+</div>
+
+<div class="task-card">
+  <div class="task-card-header">
+    <span class="task-number">TASK 17</span>
+    <span class="task-title">Dynamic Post-Processing &amp; Visual Polish</span>
+    <span class="badge badge-blue">P3</span>
+  </div>
+  <p><strong>Purpose:</strong> Add time-of-day and weather-driven Volume weight blending (warm golden-hour grade, cool storm desaturation, dream-blue night grade). Fix mobile Bloom HQ. Add DPI resolution scaling for mobile.</p>
+  <p><strong>Why now:</strong> The sky is already visually strong. This elevates it from "accurate" to "cinematic."</p>
+  <p><strong>Dependencies:</strong> Reads from EnvironmentState/WeatherState via consumer pattern. Creates a PostProcessingController (IEnvironmentConsumer + IWeatherConsumer) that drives Volume.weight on multiple scene Volumes.</p>
+  <p><strong>Expected deliverable:</strong> 3–4 additional Volume Profiles (NightGrade, GoldenHourGrade, StormGrade, SunriseGrade), a PostProcessingController script, mobile performance corrections.</p>
+  <p><strong>Mobile impact:</strong> Adding Volume blending adds some CPU cost. Bloom HQ fix reduces mobile GPU load.</p>
+</div>
+
+<div class="task-card">
+  <div class="task-card-header">
+    <span class="task-number">TASK 18</span>
+    <span class="task-title">Final Optimization &amp; Android Build</span>
+    <span class="badge badge-grey">P3</span>
+  </div>
+  <p><strong>Purpose:</strong> Profiler pass, texture/atlas review, strip unused packages, set final build settings, verify Play Store readiness.</p>
+  <p><strong>Why last:</strong> Optimization without a complete feature set optimizes the wrong thing. Do this when the experience is whole.</p>
+  <p><strong>Expected deliverable:</strong> Clean APK/AAB, frame-time budget met at 30fps on mid-range Android, memory within 150MB Android App Bundle limit, all debug tools stripped.</p>
+</div>
+
+
+<h2>Q. Recommended Immediate Next Task</h2>
+<div class="callout success">
+  <strong>RECOMMENDED: Task 12 — Camera &amp; Viewing Experience (DreamCameraController)</strong>
+</div>
+<p><strong>Why this should be next:</strong></p>
+<ul>
+  <li>KhwabAura currently has a beautiful sky that <em>nobody can look at</em>. The camera is static. Every other improvement — audio, wildlife, UI — relies on the user being immersed in the view.</li>
+  <li>It is a clean, isolated addition. It touches only the Main Camera. It does not interact with any environment system. There is zero risk of breaking the validated sky chain.</li>
+  <li>It can be fully implemented in a single focused task without dependencies on audio assets, UI design, or world content.</li>
+  <li>Once the camera works, the quality of the existing sky is immediately appreciable — making every subsequent task feel more rewarding to build and test.</li>
+</ul>
+<p><strong>What it will add:</strong> Touch-drag look (single finger), mouse-drag look (PC), optional gyroscope mode, smooth deceleration, pitch clamps (no looking underground, no neck-breaking sky look), camera sway signal from EnvironmentalMotionSystem (<code>_AuraMotionIntensity</code> shader global), configurable FOV set appropriately for a sky experience.</p>
+<p><strong>Existing systems it connects to:</strong> None required. AuraCore and EnvironmentalMotionSystem provide optional read-only inputs (<code>_AuraMotionIntensity</code>) but are not required dependencies.</p>
+<p><strong>Files likely to be created:</strong></p>
+<ul>
+  <li><code>Assets/Scripts/Camera/DreamCameraController.cs</code> — MonoBehaviour on Main Camera</li>
+  <li><code>Assets/Settings/Environment/DreamCameraSettings.asset</code> — optional ScriptableObject for tuning</li>
+</ul>
+<p><strong>Systems that must NOT be modified:</strong> EnvironmentClock, EnvironmentState, all weather/sky/cloud/precipitation systems, AuraCore, any existing [SKY]/[CLOUDS]/[WEATHER]/[ENVIRONMENT]/[LIGHTING] hierarchy.</p>
+
+
+<h2>R. Files Likely to Be Involved per Task</h2>
+<table>
+  <tr><th>Task</th><th>New Files</th><th>Modified Files</th></tr>
+  <tr><td>Task 12: Camera</td><td><code>Scripts/Camera/DreamCameraController.cs</code></td><td>Scene: attach to Main Camera</td></tr>
+  <tr><td>Task 13: Lifecycle</td><td><code>Scripts/App/AppLifecycleManager.cs</code></td><td><code>ProjectSettings.asset</code> (bundle ID, orientation, frame rate)</td></tr>
+  <tr><td>Task 14: Audio</td><td><code>Scripts/Audio/AmbientAudioSystem.cs</code>, AudioMixer, AudioClips</td><td>Scene: add Audio root</td></tr>
+  <tr><td>Task 15: Wildlife + World</td><td>Bird/butterfly PS prefabs, horizon silhouette meshes</td><td>Scene: add Wildlife_Root, assign PS slots in WildlifeSystem</td></tr>
+  <tr><td>Task 16: UI</td><td>Canvas UGUI hierarchy, UI scripts, sprites/fonts</td><td>Scene: add Canvas</td></tr>
+  <tr><td>Task 17: PostProcess</td><td>3–4 Volume Profiles, PostProcessingController.cs</td><td>Scene: add phase/weather volumes</td></tr>
+  <tr><td>Task 18: Optimization</td><td>—</td><td>ProjectSettings (final), QualitySettings (Bloom mobile fix)</td></tr>
+</table>
+
+
+<h2>S. Systems That Must NOT Be Modified</h2>
+<div class="callout danger">
+  The following systems are complete, validated, and architecturally authoritative. All future tasks must consume them, not modify them (except to add consumers).
+</div>
+<ul>
+  <li><code>EnvironmentClock.cs</code> — sole time authority</li>
+  <li><code>EnvironmentState.cs</code> — sole astronomical computation</li>
+  <li><code>AtmosphericPhase.cs</code> — sole phase classification</li>
+  <li><code>SkyboxDriver.cs</code>, <code>LightingDriver.cs</code>, <code>CelestialSystem.cs</code></li>
+  <li><code>CloudSystem.cs</code>, <code>CloudLayerRenderer.cs</code></li>
+  <li><code>AtmosphericSystem.cs</code></li>
+  <li><code>WeatherSystem.cs</code>, <code>WeatherState.cs</code>, <code>PrecipitationSystem.cs</code></li>
+  <li><code>WeatherCloudBridge.cs</code>, <code>WeatherAtmosBridge.cs</code></li>
+  <li><code>EnvironmentalMotionSystem.cs</code></li>
+  <li><code>GroundSurfaceSystem.cs</code></li>
+  <li><code>WildlifeSystem.cs</code> (scene setup only, no code changes needed)</li>
+  <li><code>AuraCore.cs</code> — use its public API only</li>
+  <li>All shaders under <code>Assets/Shaders/Environment/</code></li>
+  <li>All materials under <code>Assets/Materials/Environment/</code></li>
+  <li>Both URP pipeline assets (<code>Mobile_RPAsset</code>, <code>PC_RPAsset</code>)</li>
+</ul>
+
+
+<h2>T. Risks &amp; Dependencies</h2>
+<table>
+  <tr><th>Risk</th><th>Severity</th><th>Mitigation</th></tr>
+  <tr><td>Camera controller fighting EnvironmentalMotionSystem</td><td><span class="badge badge-yellow">Low</span></td><td>EnvironmentalMotionSystem only sets Shader.SetGlobal — it does not move the camera transform. No conflict possible.</td></tr>
+  <tr><td>Audio system adding Update loops that hurt mobile</td><td><span class="badge badge-yellow">Medium</span></td><td>Design AmbientAudioSystem as IEnvironmentConsumer + IWeatherConsumer, not polling. Mirrors existing architecture exactly.</td></tr>
+  <tr><td>UI Canvas drawing over the sky incorrectly</td><td><span class="badge badge-yellow">Low</span></td><td>Use Screen-Space Overlay Canvas. Design minimally — the sky should dominate, UI should fade out during viewing.</td></tr>
+  <tr><td>Gyroscope availability on all Android devices</td><td><span class="badge badge-yellow">Medium</span></td><td>Gyroscope must be optional with graceful fallback to touch drag.</td></tr>
+  <tr><td>WildlifeSystem ParticleSystem performance on mobile</td><td><span class="badge badge-green">Low</span></td><td>Mobile caps already authored (3 birds/4 butterflies). System is ready; just needs PS configured correctly.</td></tr>
+  <tr><td>Post-processing Volume blending CPU overhead</td><td><span class="badge badge-yellow">Low-Medium</span></td><td>Volume.weight is a cheap float lerp per frame. Only risk is profile switching, which should be SmoothDamped with the same pattern as all other systems.</td></tr>
+  <tr><td>Bundle ID change breaking existing device installs</td><td><span class="badge badge-grey">N/A now</span></td><td>No production builds have shipped; change safely.</td></tr>
+</table>
+
+
+<h2>U. Final Recommendation</h2>
+<div class="callout success">
+  <strong>KhwabAura has an exceptionally strong, clean, well-architected environment engine.</strong> Tasks 1–11 have produced something architecturally rare in Unity projects: a fully push-based, zero-GC, mobile-safe environment system that accurately simulates the sky across an entire 24-hour cycle with 8 weather types, 10 atmospheric phases, celestial bodies, precipitation, ground dynamics, and environmental motion — all without any coupling to UI, camera, or audio.
+</div>
+<p>The gap between "environment engine" and "dream experience" is not a gap in quality — it is a gap in <strong>experience layers</strong>. The engine is the foundation. What remains to be built is the building.</p>
+<p>The recommended sequence is:</p>
+<ol style="padding-left:20px;margin:10px 0">
+  <li style="margin-bottom:6px"><strong>Task 12:</strong> Camera — give the user eyes to inhabit the world</li>
+  <li style="margin-bottom:6px"><strong>Task 13:</strong> Android Foundations — make it shippable</li>
+  <li style="margin-bottom:6px"><strong>Task 14:</strong> Audio — bring the silence to life</li>
+  <li style="margin-bottom:6px"><strong>Task 15:</strong> Wildlife Visuals + World Depth — finish what's waiting</li>
+  <li style="margin-bottom:6px"><strong>Task 16:</strong> Experience UI — connect user to the environment</li>
+  <li style="margin-bottom:6px"><strong>Task 17:</strong> Dynamic Post-Processing — cinematic polish</li>
+  <li style="margin-bottom:6px"><strong>Task 18:</strong> Final Optimization + Build</li>
+</ol>
+<div class="callout">
+  <strong>Awaiting your authorization to begin Task 12 implementation.</strong><br />
+  No files were modified during this analysis. All changes above are recommendations only.
+</div>
+
+<div class="footer">Made with IBM Bob</div>
+</div>
+</body>
+</html>

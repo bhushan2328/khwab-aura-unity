@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ce63d813f8fd7348ad016a043c2b17c, type: 3}
+  m_Name: EnvironmentalMotionSettings
+  m_EditorClassIdentifier: Assembly-CSharp::KhwabAura.Environment.Motion.EnvironmentalMotionSettings
+  globalMotionStrength: 0.25
+  mobileMultiplier: 0.6
+  dayMultiplier: 1
+  goldenHourMultiplier: 0.7
+  blueHourMultiplier: 0.5
+  nightMultiplier: 0.4
+  clearWindResponse: 0.15
+  cloudyWindResponse: 0.25
+  overcastWindResponse: 0.35
+  rainWindResponse: 0.5
+  heavyRainWindResponse: 0.7
+  snowWindResponse: 0.3
+  fogWindResponse: 0.1
+  stormWindResponse: 1
+  smoothingTime: 2
