@@ -72,6 +72,38 @@ namespace KhwabAura.Integration
 
             Debug.Log("[AuraAndroidBridge] Bridge initialised. " +
                       "Android can call UnitySendMessage(\"AuraAndroidBridge\", ...) now.", this);
+
+            // Notify Android that the Unity scripting runtime is ready and this
+            // bridge GameObject is reachable via UnitySendMessage.
+            // This replaces the heuristic 1000ms delay used in UnityAuraManager.
+            NotifyAndroidReady();
+        }
+
+        /// <summary>
+        /// Calls the static <c>onUnityReady()</c> method on the Android
+        /// <c>com.toblad.khwab.aura.UnityAuraBridgeCallback</c> helper class.
+        /// This signals that Awake() has completed and UnitySendMessage can
+        /// now reach this GameObject reliably.
+        /// No-op on non-Android platforms or in the Editor.
+        /// </summary>
+        private static void NotifyAndroidReady()
+        {
+#if UNITY_ANDROID && !UNITY_EDITOR
+            try
+            {
+                using var bridgeClass = new AndroidJavaClass(
+                    "com.toblad.khwab.aura.UnityAuraBridgeCallback");
+                bridgeClass.CallStatic("onUnityReady");
+                Debug.Log("[AuraAndroidBridge] NotifyAndroidReady() → onUnityReady() called.");
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogError(
+                    $"[AuraAndroidBridge] NotifyAndroidReady() failed: {e.Message}");
+            }
+#else
+            Debug.Log("[AuraAndroidBridge] NotifyAndroidReady() — non-Android platform, skipped.");
+#endif
         }
 
         private void OnDestroy()

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- KhwabAura Unity Library — Custom Main Manifest
+     This manifest is used when Unity is exported as a Library (UAL) and
+     integrated into the Khwab Android application.
+
+     Key settings for Unity-as-a-Library / background rendering:
+       • android:hardwareAccelerated="true" — required for transparent surface
+       • android:theme references a translucent theme so the Unity surface
+         can be composited behind the host app's UI
+       • The activity is NOT the launcher; the host app controls launch
+-->
+<manifest
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.khwab.aura">
+
+    <!-- Internet permission for weather API (OpenMeteo) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Fine location for GPS-based solar/celestial calculations -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <application
+        android:label="@string/app_name"
+        android:icon="@drawable/app_icon"
+        android:hardwareAccelerated="true">
+
+        <!-- GameActivity is the Unity 6 default entry point -->
+        <activity
+            android:name="com.unity3d.player.GameActivity"
+            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"
+            android:launchMode="singleTask"
+            android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale|layoutDirection|density"
+            android:resizeableActivity="true"
+            android:hardwareAccelerated="true"
+            android:exported="false">
+            <meta-data android:name="unityplayer.UnityActivity" android:value="true" />
+        </activity>
+
+    </application>
+
+</manifest>
