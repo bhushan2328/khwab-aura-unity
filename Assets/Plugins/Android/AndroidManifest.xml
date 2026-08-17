@@ -30,6 +30,15 @@
         android:icon="@drawable/app_icon"
         android:hardwareAccelerated="true">
 
+        <!--
+            unity.run-without-focus=true is required for Unity-as-a-Library embedding:
+            the Unity FrameLayout is placed behind the host app's Compose UI and therefore
+            never receives window focus. With the default value (false) Unity's internal
+            render-loop start gate stays closed and no MonoBehaviour Awake()/Update() ever
+            fires. Setting true allows the loop to run regardless of focus state.
+        -->
+        <meta-data android:name="unity.run-without-focus" android:value="true" />
+
         <!-- Classic UnityPlayerActivity — compatible with UnityPlayerForActivityOrService UAL embedding -->
         <activity
             android:name="com.unity3d.player.UnityPlayerActivity"

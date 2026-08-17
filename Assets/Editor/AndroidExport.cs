@@ -54,7 +54,7 @@ namespace KhwabAura.Editor
             EditorUserBuildSettings.exportAsGoogleAndroidProject = true;
 
             // ── Collect scenes ────────────────────────────────────────────────
-            string[] scenes = { "Assets/Scenes/SampleScene.unity" };
+            string[] scenes = { "Assets/Scenes/KhwabAura_Main.unity" };
 
             // ── Build options: export Gradle project, development optional ────
             var options = BuildOptions.None;
