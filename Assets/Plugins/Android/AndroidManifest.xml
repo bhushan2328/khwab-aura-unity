@@ -8,6 +8,12 @@
        • android:theme references a translucent theme so the Unity surface
          can be composited behind the host app's UI
        • The activity is NOT the launcher; the host app controls launch
+
+     ARCHITECTURE NOTE (Step 14 fix):
+       Changed from GameActivity (androidApplicationEntry=2) to classic
+       Activity architecture (androidApplicationEntry=0) so that Unity can
+       be embedded via UnityPlayerForActivityOrService inside a ComponentActivity
+       host without requiring the GameActivity native thread framework.
 -->
 <manifest
     xmlns:android="http://schemas.android.com/apk/res/android"
@@ -24,9 +30,9 @@
         android:icon="@drawable/app_icon"
         android:hardwareAccelerated="true">
 
-        <!-- GameActivity is the Unity 6 default entry point -->
+        <!-- Classic UnityPlayerActivity — compatible with UnityPlayerForActivityOrService UAL embedding -->
         <activity
-            android:name="com.unity3d.player.GameActivity"
+            android:name="com.unity3d.player.UnityPlayerActivity"
             android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"
             android:launchMode="singleTask"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale|layoutDirection|density"

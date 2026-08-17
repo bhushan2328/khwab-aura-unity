@@ -24,10 +24,15 @@ namespace KhwabAura.Editor
             string exportPath    = Path.Combine(projectRoot, ExportRelativePath);
 
             // ── Clean any previous export ─────────────────────────────────────
+            // The IL2CPP deploy directory (IL2CPP/build/deploy) contains locked
+            // runtime DLLs that cannot be deleted while a previous il2cpp.exe
+            // process is still running.  Delete all other content first, then
+            // attempt the deploy dir, tolerating an access-denied failure there
+            // (Unity will overwrite the files it needs during this export anyway).
             if (Directory.Exists(exportPath))
             {
                 Debug.Log($"[AndroidExport] Removing previous export at: {exportPath}");
-                Directory.Delete(exportPath, recursive: true);
+                DeleteDirectoryRobust(exportPath);
             }
             Directory.CreateDirectory(exportPath);
 
@@ -89,6 +94,52 @@ namespace KhwabAura.Editor
                     }
                 }
                 EditorApplication.Exit(1);
+            }
+        }
+
+        /// <summary>
+        /// Deletes a directory tree robustly, tolerating UnauthorizedAccessException on
+        /// individual files (e.g. locked IL2CPP deploy DLLs from a prior build process).
+        /// Files that cannot be deleted are skipped with a warning; their parent
+        /// directories are also skipped rather than retried.
+        /// </summary>
+        private static void DeleteDirectoryRobust(string path)
+        {
+            if (!Directory.Exists(path)) return;
+
+            // First recurse into sub-directories.
+            foreach (string dir in Directory.GetDirectories(path))
+            {
+                DeleteDirectoryRobust(dir);
+            }
+
+            // Delete files in this directory.
+            foreach (string file in Directory.GetFiles(path))
+            {
+                try
+                {
+                    File.SetAttributes(file, FileAttributes.Normal);
+                    File.Delete(file);
+                }
+                catch (System.UnauthorizedAccessException)
+                {
+                    Debug.LogWarning($"[AndroidExport] Skipping locked file (will be overwritten by Unity): {file}");
+                }
+                catch (System.Exception ex)
+                {
+                    Debug.LogWarning($"[AndroidExport] Could not delete {file}: {ex.Message}");
+                }
+            }
+
+            // Attempt to delete the now-empty (or partially-empty) directory itself.
+            try
+            {
+                Directory.Delete(path, false);
+            }
+            catch (System.Exception)
+            {
+                // Directory still has locked files — leave it in place.
+                // Unity's export will write over the files it needs.
             }
         }
     }

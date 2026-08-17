@@ -5,10 +5,6 @@ apply from: '../shared/common.gradle'
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
-    implementation 'androidx.appcompat:appcompat:1.6.1'
-    implementation 'androidx.core:core:1.9.0'
-    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
-    implementation 'androidx.games:games-activity:4.4.0'
 
 }
 
@@ -32,11 +28,6 @@ android {
             debugSymbolLevel 'none'
         }
         consumerProguardFiles 'proguard-unity.txt'
-        externalNativeBuild {
-            cmake {
-                arguments "-DANDROID_STL=c++_shared", "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON"
-            }
-        }
 
     }
 
@@ -213,16 +204,5 @@ def execCommand(String workDir, List<String> command, Map<String, String> env = 
 }
 
 
-
-android.externalNativeBuild {
-    cmake {
-        version "3.22.1"
-        path "src/main/cpp/CMakeLists.txt"
-    }
-}
-
-android.buildFeatures {
-    prefab true
-}
 
 

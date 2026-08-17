@@ -11,9 +11,28 @@ extern void Readme__ctor_m69C325C4C171DCB0312B646A9034AA91EA8C39C6 (void);
 extern void Section__ctor_m5F732533E4DFC0167D965E5F5DB332E46055399B (void);
 extern void AuraAndroidBridge_get_Instance_m02561A0A5C57D79842097253BFDAD82AF186CC62 (void);
 extern void AuraAndroidBridge_set_Instance_m09E087A6135D6738029140179179AE8A33A444A0 (void);
+extern void AuraAndroidBridge_get_DiagAwakeStarted_m221664F542E329F51DFACA107869B8E032527F0C (void);
+extern void AuraAndroidBridge_set_DiagAwakeStarted_m13C8DA2DC729486103C04B5D0B84A4791045861A (void);
+extern void AuraAndroidBridge_get_DiagAwakeCompleted_mF106282D9352F9984D7266C2625B6D947A474D91 (void);
+extern void AuraAndroidBridge_set_DiagAwakeCompleted_mF389B868F6A6952B1191283F59068D8E33319614 (void);
+extern void AuraAndroidBridge_get_DiagNotifyStarted_m9C49C1D44FEDFA73EF9E3CC7361AB7929ACAA597 (void);
+extern void AuraAndroidBridge_set_DiagNotifyStarted_mF094C333AA7B97FFAEE52B5F717E3AD4D5704CA4 (void);
+extern void AuraAndroidBridge_get_DiagJniClassOk_mB96489D58E571F12D1BD8F5306F36A460986F239 (void);
+extern void AuraAndroidBridge_set_DiagJniClassOk_m04DDBC03472524DB9C134E2849B1BB41C237218A (void);
+extern void AuraAndroidBridge_get_DiagCallStaticOk_m26118B049EE05F4A5651AA361FE8A5FF2028AF3C (void);
+extern void AuraAndroidBridge_set_DiagCallStaticOk_mED69654EE070AE012FDFB080B4E43D822C76C7EA (void);
+extern void AuraAndroidBridge_get_DiagLastJniError_mF3A64ADC4CAC4443BB6A5F641F0B4E323E35436C (void);
+extern void AuraAndroidBridge_set_DiagLastJniError_m436508C0440596C48935E35CC7022D895E3C01E4 (void);
+extern void AuraAndroidBridge_get_DiagLastUnityError_m09759BAC46980948EE09BBED801FFF093591A686 (void);
+extern void AuraAndroidBridge_set_DiagLastUnityError_m5A988EA25CBC0E5310DA0A8062B74AF658AF9070 (void);
 extern void AuraAndroidBridge_Awake_m5D5CDAA994BB3FFEA12DB5047A775640ED28FDDF (void);
-extern void AuraAndroidBridge_NotifyAndroidReady_mE5AC3A16BBF0BF1A6675A8679B926B09805BECF1 (void);
+extern void AuraAndroidBridge_Update_m36B42D219B86A3040809B9A0D1E7F916801CC9F4 (void);
 extern void AuraAndroidBridge_OnDestroy_mA652B01DAF807AB2F49A33A77E4087D5CD72AE98 (void);
+extern void AuraAndroidBridge_NotifyAndroidReady_mFA6550BFDC849FB91F85A3185D5E0F509AE39376 (void);
+extern void AuraAndroidBridge_LoadClassViaActivityClassLoader_mCE80D9369FF19B779B0C30E312D1183EE81774C2 (void);
+extern void AuraAndroidBridge_SendHeartbeatToAndroid_m27FFD2DD805E7AC5EC3DE8107C4BD8DED0ED0A78 (void);
+extern void AuraAndroidBridge_NotifyAndroidAuraActivated_m7CA3FA0FDC6195FF2C10AFD9EBB435E6EE1EAF58 (void);
+extern void AuraAndroidBridge_NotifyAndroidAuraDeactivated_mA5BC4B03C679D675FE3AF8F05B5C7368818BB3C0 (void);
 extern void AuraAndroidBridge_ActivateAura_mBC18668D7840DDAE621FAE464B8D56EDF906B4EF (void);
 extern void AuraAndroidBridge_DeactivateAura_mC5C57FB0A9B2CE10E89BAF2FB0B114C953185342 (void);
 extern void AuraAndroidBridge_IsAuraActive_m97878482176ACF0644DF318D50B79A94FA5C4588 (void);
@@ -22,6 +41,7 @@ extern void AuraAndroidBridge_SetWeather_mE6AD3509EDFAABE2709D2435832C3B127CAF96
 extern void AuraAndroidBridge_SetTimeOfDay_mDB06B20C48D353C5D76B2E5F2A1F08D0CE422FD4 (void);
 extern void AuraAndroidBridge_SyncRealTime_m7A54AE8FD56F088D8869D2EEE6A32EFC5AB43A04 (void);
 extern void AuraAndroidBridge__ctor_m29ABF8D4984ABD860CD8F9EC136341C67A664A02 (void);
+extern void AuraAndroidBridge__cctor_mF1FA122D19BED5A42308139E13E1F5BDA095D1F5 (void);
 extern void AuraCore_get_Instance_m943BAC3FE89D59B489273F96C2421016BED476C0 (void);
 extern void AuraCore_set_Instance_m38D4A95DF08D05D2CD5C6EBF2137951A64A6E3A5 (void);
 extern void AuraCore_get_CurrentEnvironment_m7B4FF57C0812DCCEF6540A63D7A7E2D22032CE07 (void);
@@ -51,6 +71,8 @@ extern void AuraLifecycleController_Update_mDC044E8E8EE1E68E9E789D4A3F9F5E2821B1
 extern void AuraLifecycleController_ActivateAura_m1B01CE35176813D3EC3E8D32F1AA4905F1ED78F5 (void);
 extern void AuraLifecycleController_DeactivateAura_m2B2999EC8E267083F9967DACEC6C6CD43C8E6CCA (void);
 extern void AuraLifecycleController_ToggleAura_mBA5A5EB335CE17A72F585A5D1B596E19ACB0AB30 (void);
+extern void AuraLifecycleController_NotifyAndroidActivated_mF627EA863E53FAAFE70E8DDE828449F1D5CA17C6 (void);
+extern void AuraLifecycleController_NotifyAndroidDeactivated_m7E487A0BC225D3A7CE36837B536C590EC0918FB6 (void);
 extern void AuraLifecycleController_SetRootsActive_m65120A9826AE1D9CF73CB9679869B6C68D29A965 (void);
 extern void AuraLifecycleController_ApplyVisibility_m52B0C080E177E84330D6F81C88020E20E8B5BA55 (void);
 extern void AuraLifecycleController_EditorActivate_m4AE3A736E113D675139ABC9143CA05F868FA466D (void);
@@ -356,15 +378,34 @@ extern void DreamCameraController_ComputeSwayOffset_mB8105D824E2CF9686C43643A1A7
 extern void DreamCameraController_WrapPitch_mE702DB7FC05FA61F8739661E347AF355D7586878 (void);
 extern void DreamCameraController__ctor_m8FBF531448D8AC6A8DAA888593F89498122AB345 (void);
 extern void DreamCameraController__cctor_m9897BEDBE90D42C9E7DD415F70EF2F0138DAF6BE (void);
-static Il2CppMethodPointer s_methodPointers[360] = 
+static Il2CppMethodPointer s_methodPointers[382] = 
 {
 	Readme__ctor_m69C325C4C171DCB0312B646A9034AA91EA8C39C6,
 	Section__ctor_m5F732533E4DFC0167D965E5F5DB332E46055399B,
 	AuraAndroidBridge_get_Instance_m02561A0A5C57D79842097253BFDAD82AF186CC62,
 	AuraAndroidBridge_set_Instance_m09E087A6135D6738029140179179AE8A33A444A0,
+	AuraAndroidBridge_get_DiagAwakeStarted_m221664F542E329F51DFACA107869B8E032527F0C,
+	AuraAndroidBridge_set_DiagAwakeStarted_m13C8DA2DC729486103C04B5D0B84A4791045861A,
+	AuraAndroidBridge_get_DiagAwakeCompleted_mF106282D9352F9984D7266C2625B6D947A474D91,
+	AuraAndroidBridge_set_DiagAwakeCompleted_mF389B868F6A6952B1191283F59068D8E33319614,
+	AuraAndroidBridge_get_DiagNotifyStarted_m9C49C1D44FEDFA73EF9E3CC7361AB7929ACAA597,
+	AuraAndroidBridge_set_DiagNotifyStarted_mF094C333AA7B97FFAEE52B5F717E3AD4D5704CA4,
+	AuraAndroidBridge_get_DiagJniClassOk_mB96489D58E571F12D1BD8F5306F36A460986F239,
+	AuraAndroidBridge_set_DiagJniClassOk_m04DDBC03472524DB9C134E2849B1BB41C237218A,
+	AuraAndroidBridge_get_DiagCallStaticOk_m26118B049EE05F4A5651AA361FE8A5FF2028AF3C,
+	AuraAndroidBridge_set_DiagCallStaticOk_mED69654EE070AE012FDFB080B4E43D822C76C7EA,
+	AuraAndroidBridge_get_DiagLastJniError_mF3A64ADC4CAC4443BB6A5F641F0B4E323E35436C,
+	AuraAndroidBridge_set_DiagLastJniError_m436508C0440596C48935E35CC7022D895E3C01E4,
+	AuraAndroidBridge_get_DiagLastUnityError_m09759BAC46980948EE09BBED801FFF093591A686,
+	AuraAndroidBridge_set_DiagLastUnityError_m5A988EA25CBC0E5310DA0A8062B74AF658AF9070,
 	AuraAndroidBridge_Awake_m5D5CDAA994BB3FFEA12DB5047A775640ED28FDDF,
-	AuraAndroidBridge_NotifyAndroidReady_mE5AC3A16BBF0BF1A6675A8679B926B09805BECF1,
+	AuraAndroidBridge_Update_m36B42D219B86A3040809B9A0D1E7F916801CC9F4,
 	AuraAndroidBridge_OnDestroy_mA652B01DAF807AB2F49A33A77E4087D5CD72AE98,
+	AuraAndroidBridge_NotifyAndroidReady_mFA6550BFDC849FB91F85A3185D5E0F509AE39376,
+	AuraAndroidBridge_LoadClassViaActivityClassLoader_mCE80D9369FF19B779B0C30E312D1183EE81774C2,
+	AuraAndroidBridge_SendHeartbeatToAndroid_m27FFD2DD805E7AC5EC3DE8107C4BD8DED0ED0A78,
+	AuraAndroidBridge_NotifyAndroidAuraActivated_m7CA3FA0FDC6195FF2C10AFD9EBB435E6EE1EAF58,
+	AuraAndroidBridge_NotifyAndroidAuraDeactivated_mA5BC4B03C679D675FE3AF8F05B5C7368818BB3C0,
 	AuraAndroidBridge_ActivateAura_mBC18668D7840DDAE621FAE464B8D56EDF906B4EF,
 	AuraAndroidBridge_DeactivateAura_mC5C57FB0A9B2CE10E89BAF2FB0B114C953185342,
 	AuraAndroidBridge_IsAuraActive_m97878482176ACF0644DF318D50B79A94FA5C4588,
@@ -373,6 +414,7 @@ static Il2CppMethodPointer s_methodPointers[360] =
 	AuraAndroidBridge_SetTimeOfDay_mDB06B20C48D353C5D76B2E5F2A1F08D0CE422FD4,
 	AuraAndroidBridge_SyncRealTime_m7A54AE8FD56F088D8869D2EEE6A32EFC5AB43A04,
 	AuraAndroidBridge__ctor_m29ABF8D4984ABD860CD8F9EC136341C67A664A02,
+	AuraAndroidBridge__cctor_mF1FA122D19BED5A42308139E13E1F5BDA095D1F5,
 	AuraCore_get_Instance_m943BAC3FE89D59B489273F96C2421016BED476C0,
 	AuraCore_set_Instance_m38D4A95DF08D05D2CD5C6EBF2137951A64A6E3A5,
 	AuraCore_get_CurrentEnvironment_m7B4FF57C0812DCCEF6540A63D7A7E2D22032CE07,
@@ -402,6 +444,8 @@ static Il2CppMethodPointer s_methodPointers[360] =
 	AuraLifecycleController_ActivateAura_m1B01CE35176813D3EC3E8D32F1AA4905F1ED78F5,
 	AuraLifecycleController_DeactivateAura_m2B2999EC8E267083F9967DACEC6C6CD43C8E6CCA,
 	AuraLifecycleController_ToggleAura_mBA5A5EB335CE17A72F585A5D1B596E19ACB0AB30,
+	AuraLifecycleController_NotifyAndroidActivated_mF627EA863E53FAAFE70E8DDE828449F1D5CA17C6,
+	AuraLifecycleController_NotifyAndroidDeactivated_m7E487A0BC225D3A7CE36837B536C590EC0918FB6,
 	AuraLifecycleController_SetRootsActive_m65120A9826AE1D9CF73CB9679869B6C68D29A965,
 	AuraLifecycleController_ApplyVisibility_m52B0C080E177E84330D6F81C88020E20E8B5BA55,
 	AuraLifecycleController_EditorActivate_m4AE3A736E113D675139ABC9143CA05F868FA466D,
@@ -726,21 +770,40 @@ extern void WeatherProviderData__ctor_m5469586890875E605DA2A3562297405A1AF051CF_
 extern void EnvironmentState__ctor_m990B7096AF0F28C14BA2E5A1F3F507CF48AE136E_AdjustorThunk (void);
 static Il2CppTokenAdjustorThunkPair s_adjustorThunks[5] = 
 {
-	{ 0x06000071, WeatherState__ctor_mC0857F99C2270DB049FA647E7809A21F4768AFA0_AdjustorThunk },
-	{ 0x060000C7, GeoCoordinates__ctor_m7B2276BA6204FADB52E8EAB05FE4B85C6BC19138_AdjustorThunk },
-	{ 0x060000C9, GeoCoordinates_ToString_m932075D058A7C768FDCEE0447351A2B34DF56587_AdjustorThunk },
-	{ 0x060000CE, WeatherProviderData__ctor_m5469586890875E605DA2A3562297405A1AF051CF_AdjustorThunk },
-	{ 0x0600011C, EnvironmentState__ctor_m990B7096AF0F28C14BA2E5A1F3F507CF48AE136E_AdjustorThunk },
+	{ 0x06000087, WeatherState__ctor_mC0857F99C2270DB049FA647E7809A21F4768AFA0_AdjustorThunk },
+	{ 0x060000DD, GeoCoordinates__ctor_m7B2276BA6204FADB52E8EAB05FE4B85C6BC19138_AdjustorThunk },
+	{ 0x060000DF, GeoCoordinates_ToString_m932075D058A7C768FDCEE0447351A2B34DF56587_AdjustorThunk },
+	{ 0x060000E4, WeatherProviderData__ctor_m5469586890875E605DA2A3562297405A1AF051CF_AdjustorThunk },
+	{ 0x06000132, EnvironmentState__ctor_m990B7096AF0F28C14BA2E5A1F3F507CF48AE136E_AdjustorThunk },
 };
-static const int32_t s_InvokerIndices[360] = 
+static const int32_t s_InvokerIndices[382] = 
 {
 	10999,
 	10999,
 	16732,
 	16478,
+	16747,
+	16479,
+	16747,
+	16479,
+	16747,
+	16479,
+	16747,
+	16479,
+	16747,
+	16479,
+	16732,
+	16478,
+	16732,
+	16478,
+	10999,
+	10999,
+	10999,
+	10999,
+	16732,
 	10999,
 	16910,
-	10999,
+	16910,
 	8154,
 	8154,
 	10525,
@@ -749,6 +812,7 @@ static const int32_t s_InvokerIndices[360] =
 	8154,
 	8154,
 	10999,
+	16910,
 	16732,
 	16478,
 	10601,
@@ -778,6 +842,8 @@ static const int32_t s_InvokerIndices[360] =
 	10999,
 	10999,
 	10999,
+	16910,
+	16910,
 	8186,
 	8496,
 	10999,
@@ -1099,7 +1165,7 @@ IL2CPP_EXTERN_C const Il2CppCodeGenModule g_AssemblyU2DCSharp_CodeGenModule;
 const Il2CppCodeGenModule g_AssemblyU2DCSharp_CodeGenModule = 
 {
 	"Assembly-CSharp.dll",
-	360,
+	382,
 	s_methodPointers,
 	5,
 	s_adjustorThunks,

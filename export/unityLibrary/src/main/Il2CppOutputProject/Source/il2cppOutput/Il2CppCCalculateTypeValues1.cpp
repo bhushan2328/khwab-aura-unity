@@ -48584,6 +48584,10 @@ struct AtmosphericSystem_tE473C4A6302780034600809E0876E9AFC0705530  : public Mon
 };
 struct AuraAndroidBridge_tEA6DEB607CA74D690D0218B636B84FA167D987FA  : public MonoBehaviour_t532A11E69716D348D8AA7F854AFCBFCB8AD17F71
 {
+	bool ____readyAcknowledged;
+	float ____retryTimer;
+	int32_t ____retryCount;
+	float ____heartbeatTimer;
 };
 struct AuraCore_t692251AC712C966828164870E5C0D5AD573474EE  : public MonoBehaviour_t532A11E69716D348D8AA7F854AFCBFCB8AD17F71
 {
@@ -48602,6 +48606,7 @@ struct AuraLifecycleController_t0C8A640CE6AB7AF6A9F7BE581B9B23AAB4EA8DCF  : publ
 	float ____transitionProgress;
 	float ____transitionTarget;
 	float ____transitionSpeed;
+	float ____heartbeatTimer;
 };
 struct AuraPersistenceHost_tC71F6F60AB7F427517330FE2523EED44F93F08BD  : public MonoBehaviour_t532A11E69716D348D8AA7F854AFCBFCB8AD17F71
 {
@@ -55479,6 +55484,13 @@ struct AnalyticsContainer_t80827118296A7273882EB5BAE9AC5207F90BBBE1_StaticFields
 struct AuraAndroidBridge_tEA6DEB607CA74D690D0218B636B84FA167D987FA_StaticFields
 {
 	AuraAndroidBridge_tEA6DEB607CA74D690D0218B636B84FA167D987FA* ___U3CInstanceU3Ek__BackingField;
+	bool ___U3CDiagAwakeStartedU3Ek__BackingField;
+	bool ___U3CDiagAwakeCompletedU3Ek__BackingField;
+	bool ___U3CDiagNotifyStartedU3Ek__BackingField;
+	bool ___U3CDiagJniClassOkU3Ek__BackingField;
+	bool ___U3CDiagCallStaticOkU3Ek__BackingField;
+	String_t* ___U3CDiagLastJniErrorU3Ek__BackingField;
+	String_t* ___U3CDiagLastUnityErrorU3Ek__BackingField;
 };
 struct AuraCore_t692251AC712C966828164870E5C0D5AD573474EE_StaticFields
 {

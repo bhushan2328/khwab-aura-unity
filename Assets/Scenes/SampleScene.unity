@@ -5999,7 +5999,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eb2392fbbd071a445bbc71410d78086a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KhwabAura.Environment.AuraLifecycleController
-  _startActive: 1
+  _startActive: 0
   _fadeInDuration: 1.5
   _fadeOutDuration: 1
   _environmentRoots:
